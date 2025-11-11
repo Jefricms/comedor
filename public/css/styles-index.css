@@ -1,0 +1,337 @@
+/* =======================================================
+   styles-index.css — Tema global estilo Figma (aplica a todas las páginas)
+   Paleta: verde + blanco + acentos Figma; botones rosas estilo "pill"
+   ======================================================= */
+
+/* Fuente serif para títulos grandes */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap');
+
+:root{
+  --primary: #2e7d32;
+  --primary-dark: #245924;
+  --accent: #fff9e6;
+  --bg: linear-gradient(90deg, #1f1f1f 0%, #6b6b6b 50%, #cfcfcf 100%);
+  --card-bg: #ffffff;
+  --muted: #666666;
+  --danger: #1e892e;
+  --success: #28a745;
+  --radius: 12px;
+  --max-width: 1200px;
+  --gap: 16px;
+  --font: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Reset / base */
+*{ box-sizing: border-box; margin:0; padding:0; }
+html,body{ height:100%; }
+body{
+  font-family:var(--font);
+  background: var(--bg);
+  color:#111;
+  -webkit-font-smoothing:antialiased;
+}
+.container{ max-width:var(--max-width); margin:20px auto; padding:20px; }
+
+/* =====================
+   NAVBAR
+   ===================== */
+.navbar{
+  background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+  color:#fff;
+  padding:12px 20px;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  box-shadow:0 12px 36px rgba(0,0,0,0.22);
+}
+.navbar .logo{ display:flex; gap:12px; align-items:center; }
+.navbar img.logo-img{ width:56px; height:56px; object-fit:cover; border-radius:10px; border:2px solid rgba(255,255,255,0.12); }
+.navbar .title{ font-weight:800; font-size:18px; color:#fff; }
+.navbar .menu{ margin-left:auto; display:flex; gap:10px; align-items:center; }
+.navbar .menu a{ color:#fff; text-decoration:none; padding:8px 12px; border-radius:10px; font-weight:600; }
+.navbar .menu a.active, .navbar .menu a:hover{ background: rgba(255,255,255,0.08); transform: translateY(-1px); }
+
+/* =====================
+   HERO / CARDS
+   ===================== */
+.header-hero{ margin-top:18px; background-image: url('assets/bg-comedor.jpg'); background-size:cover; background-position:center; border-radius:12px; color:#fff; padding:28px; display:flex; gap:18px; align-items:center; position:relative; min-height:180px; }
+.header-hero::after{ content:""; position:absolute; inset:0; background: linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.35)); border-radius:12px; }
+.header-hero .hero-content{ position:relative; z-index:2; }
+
+.hero-cards{ display:flex; gap:12px; margin-top:14px; flex-wrap:wrap; }
+.card{ background:var(--card-bg); padding:14px; border-radius:12px; box-shadow: 0 10px 30px rgba(0,0,0,0.12); min-width:160px; display:flex; flex-direction:column; gap:8px; }
+.card small{ color:var(--muted); }
+.card h2{ margin:0; font-size:18px; color:var(--primary-dark); }
+
+/* =====================
+   FORM CONTROLS / TOOLBAR
+   ===================== */
+.toolbar{ display:flex; gap:16px; align-items:center; margin:18px 0; }
+.search{ flex:1; }
+input[type="text"], input[type="number"], select, textarea{
+  width:100%;
+  padding:12px 14px;
+  border:1px solid #e6e6e6;
+  border-radius:12px;
+  font-size:14px;
+  background:#fff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+}
+
+/* BOTONES generales */
+.btn{ padding:10px 14px; border-radius:12px; border:0; cursor:pointer; font-weight:700; font-size:14px; }
+.btn-primary{ background:var(--primary); color:#fff; box-shadow: 0 10px 26px rgba(46,125,50,0.12); }
+.btn-ghost{ background:transparent; color:var(--primary-dark); border:1px solid rgba(34,34,34,0.06); }
+.btn-danger{ background:var(--danger); color:#fff; }
+
+/* BOTÓN PINK cambiado a VERDE estilo Figma */
+.btn-pink{
+  background: linear-gradient(180deg, #4CAF50 0%, #2E7D32 100%);
+  color:#fff;
+  font-weight:800;
+  border:3px solid #0c0c0c;
+  border-radius:16px;
+  padding:12px 22px;
+  box-shadow:0 16px 40px rgba(46,125,50,0.36);
+  text-transform:lowercase;
+  letter-spacing:1px;
+  cursor:pointer;
+  transition: transform .14s ease, box-shadow .14s ease;
+}
+.btn-pink:hover{ 
+  transform: translateY(-3px); 
+  box-shadow:0 20px 50px rgba(46,125,50,0.45); 
+}
+
+/* BOTONES chicos dentro de tablas */
+.btn-sm{ padding:8px 10px; border-radius:8px; font-size:13px; }
+
+/* =====================
+   TABLAS COMO TARJETAS (aplica globalmente)
+   - usamos border-collapse: separate y border-spacing para que cada fila se vea separada
+   - celdas blancas, radio y sombra
+   ===================== */
+.table{
+  width:100%;
+  border-collapse: separate;
+  border-spacing: 0 12px;
+  background: transparent;
+  margin-top: 8px;
+}
+.table thead{ display: table-header-group; }
+.table thead th{
+  color: rgba(255,255,255,0.95);
+  font-weight:700;
+  padding:10px 12px;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.36);
+  background: transparent;
+}
+.table tbody tr{ display: table-row; }
+.table tbody td{
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 12px 14px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+  color: #222;
+  vertical-align: middle;
+  border: none;
+}
+
+/* columna de acciones: sin tarjeta blanca, botones alineados a la derecha */
+.table tbody td.actions{
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 6px;
+  display:flex;
+  gap:8px;
+  justify-content:flex-end;
+  align-items:center;
+}
+
+/* =====================
+   PANEL DERECHO (imagen decorativa) - global
+   Coloca 'assets/tea.jpg' o la imagen que enviaste
+   ===================== */
+.panel-right{
+  position:relative;
+  border-radius:12px;
+  overflow:hidden;
+  min-height:420px;
+  background: url('assets/background-food.jpg') center/cover no-repeat;
+  box-shadow:0 20px 60px rgba(0,0,0,0.28);
+  border:1px solid rgba(0,0,0,0.06);
+  /* Ajustes específicos para esta imagen */
+  background-position: center 30%;
+  filter: saturate(1.1) contrast(1.05);
+}
+.panel-right::after{ content:""; position:absolute; inset:0; pointer-events:none; background: linear-gradient(180deg, rgba(0,0,0,0.1), rgba(0,0,0,0.2)); }
+
+/* =====================
+   MODAL
+   ===================== */
+.modal{
+  position:fixed; inset:0; display:none; align-items:center; justify-content:center; background: rgba(0,0,0,0.45); z-index:999;
+}
+.modal.active{ display:flex; }
+.modal .panel{
+  width:100%; max-width:640px; background:#fff; border-radius:16px; padding:22px; box-shadow:0 24px 70px rgba(0,0,0,0.36);
+}
+.modal .panel input, .modal .panel select, .modal .panel textarea{
+  padding:12px 14px; border-radius:12px; border:1px solid rgba(0,0,0,0.06); background:#fff; font-size:14px;
+}
+
+/* =====================
+   TITULOS GRANDES (reutilizables)
+   ===================== */
+.big-title{
+  font-family:'Playfair Display', Georgia, "Times New Roman", serif;
+  font-size:56px;
+  line-height:0.95;
+  color:#fff;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  text-shadow:0 6px 20px rgba(0,0,0,0.55);
+  margin:6px 0 18px 0;
+}
+
+/* =====================
+   FOOTER
+   ===================== */
+.footer{ margin-top:24px; text-align:center; color:rgba(255,255,255,0.75); font-size:13px; }
+
+/* =====================
+   RESPONSIVE
+   ===================== */
+@media (max-width: 1000px){
+  main.container{ display:block; }
+  .panel-right{ min-height:220px; margin-top:18px; border-radius:12px; background-position:center right; }
+  .big-title{ font-size:34px; text-align:center; }
+  .toolbar{ flex-direction:column; gap:12px; align-items:stretch; }
+  .toolbar .search{ box-shadow: 0 8px 22px rgba(0,0,0,0.22); padding:12px; }
+  .btn-pink{ padding:10px 16px; }
+}
+
+@media (max-width: 768px) {
+  .menu { display: none; }
+  .menu-toggle { display: block; }
+  .mobile-menu { display: block; }
+}
+
+/* =====================
+   PRINT
+   ===================== */
+@media print{
+  .navbar, .toolbar, .btn, .modal, .footer { display:none !important; }
+  body{ background:#fff; color:#000; }
+  .container{ box-shadow:none; margin:0; padding:0; }
+}
+
+body.beneficiarios .panel-right {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  min-height: 480px;
+  background: url('https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQAQnYPUWor0qQOkzKes-11VYRLm4iXP3MdE1uONTRtehNuDAzB') center/cover no-repeat;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.28);
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+body.beneficiarios .panel-right::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0.0), rgba(0,0,0,0.08));
+  pointer-events: none;
+}
+
+/* Menú móvil */
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+  z-index: 1000;
+  margin-left: auto; /* Mover a la derecha */
+}
+
+.menu-toggle .bar {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: #fff;
+  margin: 5px auto;
+  transition: 0.3s;
+}
+
+/* Overlay */
+.menu-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 900;
+}
+
+/* Panel lateral en móvil */
+@media (max-width: 1000px) {
+  .menu-toggle { display: block; }
+  
+  /* Panel lateral (cambiado a derecha) */
+  .menu {
+    position: fixed;
+    top: 0;
+    right: 0; /* Cambiar a right */
+    width: 280px;
+    height: 100vh;
+    background: var(--primary-dark);
+    padding: 80px 0 20px;
+    transform: translateX(100%); /* Cambiar a positivo */
+    transition: transform 0.3s ease-in-out;
+    z-index: 950;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .menu.open {
+    transform: translateX(0);
+    box-shadow: -4px 0 25px rgba(0,0,0,0.15); /* Ajustar sombra */
+  }
+
+  .menu .menu-item {
+    width: 100%;
+    padding: 16px 24px;
+    text-align: right; /* Alinear texto a la derecha */
+    padding-right: 32px; /* Más padding derecho */
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateX(20px); /* Cambiar dirección de animación */
+    transition: 0.3s;
+  }
+
+  .menu.open .menu-item {
+    opacity: 1;
+    transform: translateX(0);
+    transition-delay: calc(var(--i) * 0.1s);
+  }
+
+  .menu-overlay.visible {
+    display: block;
+    opacity: 1;
+  }
+
+  /* Asegurar que el contenido principal no se mueva */
+  .container {
+    position: relative;
+    z-index: 1;
+  }
+}
