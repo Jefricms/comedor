@@ -1,0 +1,100 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    font-family: 'Nunito', system-ui, sans-serif;
+}
+
+/* fondo con la imagen tipo mesa de comida tenue */
+html,body{height:100%;margin:0;font-family:Nunito,system-ui,Arial,sans-serif}
+body{
+	background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1400&auto=format&fit=crop');
+	background-size:cover;
+	background-position:center;
+}
+
+/* capa semi-transparente sobre el fondo para dar efecto desaturado */
+.page-wrap{
+	min-height:100vh;
+	position:relative;
+	backdrop-filter: none;
+	background: rgba(255,255,255,0.55); /* ligera veladura */
+	padding:18px;
+	box-sizing:border-box;
+}
+
+/* titulo superior grande como en la imagen */
+.page-title{
+	font-weight:800;
+	font-size:28px;
+	letter-spacing:2px;
+	padding:10px 6px;
+	color:#111;
+	text-align:left;
+}
+
+/* tarjeta principal (solo contiene el formulario) */
+.card{
+	max-width:420px;
+	margin: 6px auto;
+	background: transparent;
+	box-shadow: none;
+	border-radius:8px;
+	padding:0;
+}
+
+/* labels y campos estilo mostrado */
+.form-area{background:transparent;padding:6px 18px 80px 18px}
+.field-label{display:block;margin:8px 6px 4px 6px;color:#111;font-size:14px;font-weight:600}
+
+/* campos con borde verde, redondeados y ligeramente translúcidos */
+.input-pill{
+	width:100%;
+	padding:12px 16px;
+	border-radius:22px;
+	border:2px solid #2b8a3e; /* verde */
+	background: rgba(255,255,255,0.85);
+	box-sizing:border-box;
+	font-size:15px;
+	color:#1d1d1d;
+	outline:none;
+	margin-bottom:8px;
+}
+
+/* efecto foco */
+.input-pill:focus{box-shadow:0 0 0 4px rgba(43,138,62,0.08);border-color:#276f33}
+
+/* boton verde estilo */
+.btn{
+	display:block;
+	width:100%;
+	background:#2b6e45;
+	color:#fff;
+	padding:12px;
+	border-radius:20px;
+	border:none;
+	font-weight:700;
+	margin-top:12px;
+	cursor:pointer;
+}
+
+/* imagen circular de preview en la esquina inferior izquierda */
+.photo-preview{
+	position:fixed;
+	left:18px;
+	bottom:18px;
+	width:160px;
+	height:160px;
+	object-fit:cover;
+	border-radius:50%;
+	box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+	border: 6px solid rgba(255,255,255,0.85);
+	cursor:pointer;
+	background:#fff;
+}
+
+/* responsive: reducir tamaño del preview en pantallas pequeñas */
+@media(max-width:420px){
+	.photo-preview{width:120px;height:120px;left:14px;bottom:14px}
+	.page-title{font-size:22px}
+	.card{margin-top:6px}
+}

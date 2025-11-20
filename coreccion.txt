@@ -1,0 +1,15 @@
+rm -rf vendor
+composer clear-cache
+composer install
+composer dump-autoload -o
+php artisan serve
+
+MariaDB [(none)]> CREATE DATABASE comedor_publico;
+CREATE USER 'comedor_user'@'127.0.0.1' IDENTIFIED BY 'tutiopanchito'; GRANT ALL PRIVILEGES ON comedor_publico.* TO 'comedor_user'@'127.0.0.1'; FLUSH PRIVILEGES;
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=comedor_publico
+DB_USERNAME=comedor_user
+DB_PASSWORD=tutiopanchito

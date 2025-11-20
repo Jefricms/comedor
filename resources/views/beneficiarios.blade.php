@@ -5,7 +5,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Beneficiarios</title>
-  <link rel="stylesheet" href="css/styles-index.css">
+  @vite(['resources/css/styles-index.css', 'resources/js/app.js'])
+
 </head>
 
 <body class="beneficiarios">
