@@ -1,5 +1,5 @@
-<!doctype html>
-<html lang="es">
+<!doctype>
+ lang="es">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -26,12 +26,12 @@
 
   <!-- Menú lateral -->
   <nav id="main-menu" class="menu" aria-hidden="true">
-    <a class="menu-item" href="index.html">Inicio</a>
-    <a class="menu-item" href="beneficiarios.html">Beneficiarios</a>
-    <a class="menu-item" href="donaciones.html">Donaciones</a>
-    <a class="menu-item" href="entregas.html">Entregas</a>
-    <a class="menu-item" href="reportes.html">Reportes</a>
-    <a class="menu-item" href="logout.html">Cerrar sesión</a>
+    <a class="menu-item" href="/">Inicio</a>
+    <a class="menu-item" href="beneficiarios">Beneficiarios</a>
+    <a class="menu-item" href="donaciones">Donaciones</a>
+    <a class="menu-item" href="entregas">Entregas</a>
+    <a class="menu-item" href="reportes">Reportes</a>
+    <a class="menu-item" href="logout">Cerrar sesión</a>
   </nav>
 
   <!-- Overlay -->
@@ -50,8 +50,6 @@
 
         <input id="report-start" type="date">
         <input id="report-end" type="date">
-        <input id="report-rate" type="number" step="0.01" min="0" placeholder="Tasa (%)" style="width:110px; padding:8px; border-radius:6px; border:1px solid #ddd;">
-
         <button id="btn-generate" class="btn btn-primary">Generar</button>
         <button id="btn-print" class="btn btn-ghost">Imprimir</button>
         <button id="btn-download" class="btn btn-ghost">Descargar PDF</button>
@@ -68,4 +66,4 @@
 
   <script src="js/script-reportes.js"></script>
 </body>
-</html>
+<>

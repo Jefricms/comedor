@@ -1,5 +1,5 @@
-<!doctype html>
-<html lang="es">
+<!doctype>
+ lang="es">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -26,12 +26,13 @@
 
   <!-- Menú lateral -->
   <nav id="main-menu" class="menu" aria-hidden="true">
-    <a class="menu-item" href="index.html">Inicio</a>
-    <a class="menu-item" href="beneficiarios.html">Beneficiarios</a>
-    <a class="menu-item" href="donaciones.html">Donaciones</a>
-    <a class="menu-item" href="entregas.html">Entregas</a>
-    <a class="menu-item" href="reportes.html">Reportes</a>
-    <a class="menu-item" href="logout.html">Cerrar sesión</a>
+    <a class="menu-item" href="/">Inicio</a>
+    <a class="menu-item" href="beneficiarios">Beneficiarios</a>
+    <a class="menu-item" href="donaciones">Donaciones</a>
+    <a class="menu-item" href="entregas">Entregas</a>
+    <a class="menu-item" href="reportes">Reportes</a>
+    <a class="menu-item" href="/registro">registro</a>
+    <a class="menu-item" href="logout">Cerrar sesión</a>
   </nav>
 
   <!-- Overlay -->
@@ -44,7 +45,7 @@
         <h2>Has cerrado sesión</h2>
         <p>Gracias por usar el sistema. Si deseas volver a ingresar, haz clic en iniciar.</p>
         <div style="margin-top:12px;">
-          <a href="index.html" class="btn btn-primary">Ir al inicio</a>
+          <a href="index" class="btn btn-primary">Ir al inicio</a>
         </div>
       </div>
     </main>
@@ -52,4 +53,4 @@
 
   <script src="js/script-logout.js"></script>
 </body>
-</html>
+<>

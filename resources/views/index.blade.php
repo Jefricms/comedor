@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Comedor - Inicio</title>
   <link rel="stylesheet" href="css/styles-index.css">
+  @vite(['resources/css/app.css', 'resources/js/app.js']) 
 </head>
 <body>
   <div class="container">
@@ -24,14 +25,14 @@
         <span class="bar"></span>
       </button>
 
-      <!-- Menú (ahora se desliza desde la derecha) -->
+      <!-- Menú (corregidos: eliminada la extensión .html) -->
       <nav id="main-menu" class="menu" aria-hidden="true">
-        <a class="menu-item active" href="index.html">Inicio</a>
-        <a class="menu-item" href="beneficiarios.html">Beneficiarios</a>
-        <a class="menu-item" href="donaciones.html">Donaciones</a>
-        <a class="menu-item" href="entregas.html">Entregas</a>
-        <a class="menu-item" href="reportes.html">Reportes</a>
-        <a class="menu-item" href="logout.html">Cerrar sesión</a>
+        <a class="menu-item active" href="/">Inicio</a>
+        <a class="menu-item" href="/beneficiarios">Beneficiarios</a>
+        <a class="menu-item" href="/donaciones">Donaciones</a>
+        <a class="menu-item" href="/reportes">Reportes</a>
+        <a class="menu-item" href="/registro">Registro</a>
+        <a class="menu-item" href="/logout">Cerrar sesión</a>
       </nav>
 
       <!-- Overlay para cerrar menú -->
@@ -45,9 +46,9 @@
       <div class="hero-content">
         <h1 style="margin:0 0 6px 0; font-size:28px;">Bienvenido al panel del Comedor</h1>
         <p style="margin:0 0 14px 0;">Alidata es una página web diseñada para apoyar la gestión de los comedores públicos en Arequipa.
- Permite registrar y administrar información clave como datos de beneficiarios, menús diarios, control
- de asistencia, inventario de insumos y reportes de atención. Su objetivo es optimizar la organización,
- transparencia y eficiencia en el funcionamiento de los comedores públicos de la región.</p>
+  Permite registrar y administrar información clave como datos de beneficiarios, menús diarios, control
+  de asistencia, inventario de insumos y reportes de atención. Su objetivo es optimizar la organización,
+  transparencia y eficiencia en el funcionamiento de los comedores públicos de la región.</p>
 
         <div class="hero-cards">
           <div class="card">
@@ -73,9 +74,10 @@
           <p style="margin:0; color:var(--muted)">Agregar beneficiario, registrar ingreso de alimentos o marcar entrega.</p>
         </div>
         <div style="display:flex; gap:8px;">
-          <a href="beneficiarios.html" class="btn btn-primary">Beneficiarios</a>
-          <a href="productos.html" class="btn btn-ghost">Productos</a>
-          <a href="entregas.html" class="btn btn-primary">Entregas</a>
+          <!-- Corregidos: eliminada la extensión .html y agregada la barra inicial / -->
+          <a href="/beneficiarios" class="btn btn-primary">Beneficiarios</a>
+          <a href="/productos" class="btn btn-ghost">Productos</a>
+          <a href="/entregas" class="btn btn-primary">Entregas</a>
         </div>
       </div>
     </section>
@@ -87,4 +89,3 @@
 
   <script src="js/script-index.js"></script>
 </body>
-</html>
